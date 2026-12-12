@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FinSight — Financial Intelligence Demo</title>
+<style>
+:root{--ink:#15243b;--muted:#748198;--line:#e8edf3;--bg:#f5f7fa;--white:#fff;--teal:#16a68a;--teal-soft:#e6f7f3;--blue:#4263eb;--blue-soft:#edf1ff;--orange:#e89a42;--red:#d65b67;--shadow:0 10px 30px rgba(25,42,70,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}button,textarea{font:inherit}.shell{max-width:1200px;margin:0 auto;padding:28px 30px 50px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.5px}.brandmark{width:38px;height:38px;border-radius:12px;background:var(--ink);display:grid;place-items:center;color:white;font-size:18px}.brand span em{font-style:normal;color:var(--teal)}.topright{display:flex;align-items:center;gap:12px}.demo-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#fff3df;color:#9a641c;padding:8px 11px;border-radius:30px}.avatar{width:36px;height:36px;border-radius:50%;background:#e3e9f6;color:#425478;display:grid;place-items:center;font-size:12px;font-weight:800}.heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);font-weight:800;margin-bottom:8px}.heading h1{font-size:28px;letter-spacing:-1px;margin:0 0 6px}.heading p{margin:0;color:var(--muted);font-size:13px}.period{border:1px solid var(--line);background:white;padding:10px 13px;border-radius:10px;color:#59677d;font-size:12px;font-weight:650}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:18px}.card{background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:18px 19px}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px}.stat strong{display:block;font-size:25px;letter-spacing:-.7px;margin:11px 0 5px}.delta{font-size:11px;color:var(--teal);font-weight:700}.delta.neutral{color:var(--muted)}.main-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:17px;align-items:start}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel h2{font-size:15px;margin:0;letter-spacing:-.2px}.subtle{font-size:11px;color:var(--muted)}.sms-box{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:14px}.sms-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.sms-label strong{font-size:12px}.sms-label span{font-size:10px;color:var(--muted)}textarea{width:100%;resize:vertical;min-height:88px;border:1px solid #e0e6ef;border-radius:9px;padding:11px 12px;color:#34445d;background:white;outline:none;font-size:12px;line-height:1.55}textarea:focus{border-color:#7bcbb9;box-shadow:0 0 0 3px #e6f7f3}.actions{display:flex;align-items:center;gap:9px;margin-top:10px}.btn{border:0;border-radius:9px;padding:10px 14px;font-size:11px;font-weight:800;cursor:pointer}.btn-primary{background:var(--ink);color:white}.btn-secondary{background:white;border:1px solid var(--line);color:#58677e}.btn:hover{transform:translateY(-1px)}.parse-note{font-size:10px;color:var(--muted);margin-left:auto}.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--teal-soft);color:#167d69;font-size:11px;font-weight:650}.feedback.show{display:block}.transactions{margin-top:21px}.table{width:100%;border-collapse:collapse}.table th{text-align:left;font-size:10px;color:#8a96a8;font-weight:750;padding:0 7px 10px;border-bottom:1px solid var(--line)}.table td{padding:12px 7px;border-bottom:1px solid #f0f2f6;font-size:11px}.table tr:last-child td{border-bottom:0}.merchant{font-weight:750;color:#25344b}.date{font-size:10px;color:var(--muted);margin-top:3px}.amount{font-weight:800;text-align:right;white-space:nowrap}.positive{color:var(--teal)}.negative{color:#27364d}.pill{display:inline-block;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:800;background:#f0f3f7;color:#68768b}.pill.food{background:#fff1e4;color:#b16b20}.pill.shopping{background:#edf1ff;color:#4b60c5}.pill.income{background:#e6f7f3;color:#16836e}.pill.transport{background:#f3edff;color:#8055b8}.right-col{display:grid;gap:17px}.spending-list{display:grid;gap:14px}.spend-row{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center}.spend-name{font-size:11px;font-weight:700}.spend-value{font-size:11px;font-weight:800}.bar{grid-column:1/3;height:7px;background:#f0f2f6;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;border-radius:10px;background:var(--teal)}.bar .b2{background:#6884e8}.bar .b3{background:#e6a14d}.bar .b4{background:#a184d7}.insight{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #f0f2f6}.insight:last-child{border-bottom:0;padding-bottom:0}.insight-icon{flex:0 0 30px;height:30px;border-radius:9px;background:var(--teal-soft);display:grid;place-items:center}.insight strong{font-size:11px;display:block;margin-bottom:4px}.insight p{font-size:10px;line-height:1.5;color:var(--muted);margin:0}.footnote{text-align:center;color:#9aa4b3;font-size:10px;margin-top:22px}.toast{position:fixed;right:22px;bottom:22px;background:#15243b;color:white;padding:12px 16px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);display:none}.toast.show{display:block;animation:fade 2.7s forwards}@keyframes fade{0%,75%{opacity:1}100%{opacity:0}}
+@media(max-width:850px){.shell{padding:20px 16px 35px}.stats{grid-template-columns:repeat(2,1fr)}.main-grid{grid-template-columns:1fr}.right-col{grid-template-columns:1fr 1fr}.heading{align-items:flex-start;gap:12px}.period{white-space:nowrap}}
+@media(max-width:560px){.topbar{margin-bottom:22px}.heading{display:block}.period{display:inline-block;margin-top:14px}.heading h1{font-size:24px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:21px}.right-col{grid-template-columns:1fr}.panel{padding:15px}.table th:nth-child(3),.table td:nth-child(3){display:none}.parse-note{display:none}.table td{padding:11px 4px}.actions{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">⌁</div><span>Fin<em>Sight</em></span></div>
+    <div class="topright"><div class="demo-tag">Interactive prototype · Sample data</div><div class="avatar">JD</div></div>
+  </header>
+  <section class="heading">
+    <div><div class="eyebrow">Your money, made clearer</div><h1>Financial overview</h1><p>A simple view of your income, spending and transaction activity.</p></div>
+    <div class="period">December 2026&nbsp;⌄</div>
+  </section>
+  <section class="stats">
+    <div class="card stat"><div class="stat-top">Total income <span class="stat-icon" style="background:#e6f7f3;color:#16836e">↗</span></div><strong id="income">EGP 42,500</strong><div class="delta">↑ 8.4% vs. last month</div></div>
+    <div class="card stat"><div class="stat-top">Total spending <span class="stat-icon" style="background:#fff1e4;color:#b16b20">↘</span></div><strong id="spending">EGP 18,740</strong><div class="delta neutral">Across 4 categories</div></div>
+    <div class="card stat"><div class="stat-top">Net cash flow <span class="stat-icon" style="background:#edf1ff;color:#4b60c5">◈</span></div><strong id="net">EGP 23,760</strong><div class="delta">Positive cash flow</div></div>
+    <div class="card stat"><div class="stat-top">Transactions <span class="stat-icon" style="background:#f3edff;color:#8055b8">▤</span></div><strong id="count">8</strong><div class="delta neutral">This month</div></div>
+  </section>
+  <section class="main-grid">
+    <div class="card panel">
+      <div class="panel-head"><div><h2>Try the SMS transaction parser</h2><div class="subtle" style="margin-top:4px">Paste a sample bank message to extract its transaction details.</div></div><span class="pill">Live demo</span></div>
+      <div class="sms-box">
+        <div class="sms-label"><strong>Sample SMS message</strong><span>Use fictional data only</span></div>
+        <textarea id="smsInput">Your card was used for EGP 245.50 at Carrefour on 12 Dec 2026. Available balance EGP 8,450.00.</textarea>
+        <div class="actions"><button class="btn btn-primary" id="analyzeBtn">Analyze transaction&nbsp; →</button><button class="btn btn-secondary" id="sampleBtn">Load another sample</button><span class="parse-note">No real SMS access in this prototype</span></div>
+        <div class="feedback" id="feedback"></div>
+      </div>
+      <div class="transactions">
+        <div class="panel-head"><h2>Recent transactions</h2><span class="subtle" id="txCount">8 records</span></div>
+        <table class="table"><thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th style="text-align:right">AMOUNT</th></tr></thead><tbody id="transactionRows"></tbody></table>
+      </div>
+    </div>
+    <aside class="right-col">
+      <div class="card panel">
+        <div class="panel-head"><h2>Spending breakdown</h2><span class="subtle">This month</span></div>
+        <div class="spending-list" id="spendingBreakdown"></div>
+      </div>
+      <div class="card panel">
+        <div class="panel-head"><h2>Smart insights</h2><span class="pill income">Insights</span></div>
+        <div class="insight"><div class="insight-icon">✦</div><div><strong>Strong savings position</strong><p>Your sample income is higher than spending this month. You have room to build your savings.</p></div></div>
+        <div class="insight"><div class="insight-icon" style="background:#fff1e4">◷</div><div><strong>Watch everyday spending</strong><p>Food and shopping are your largest tracked expense categories.</p></div></div>
+        <div class="insight"><div class="insight-icon" style="background:#edf1ff">◎</div><div><strong>Stay on top of transactions</strong><p>New messages can be reviewed and corrected before they affect your reports.</p></div></div>
+      </div>
+    </aside>
+  </section>
+  <div class="footnote">FinSight concept demo · All transactions and figures are fictional · No bank connection or real SMS permissions</div>
+</div>
+<div class="toast" id="toast">Transaction added to your overview.</div>
+<script>
+const transactions = [
+ {merchant:'Monthly salary',category:'Income',date:'Dec 01, 2026',amount:42500,type:'in'},
+ {merchant:'Carrefour',category:'Food',date:'Dec 12, 2026',amount:245.50,type:'out'},
+ {merchant:'Uber',category:'Transport',date:'Dec 11, 2026',amount:95,type:'out'},
+ {merchant:'Amazon',category:'Shopping',date:'Dec 10, 2026',amount:780,type:'out'},
+ {merchant:'Electricity bill',category:'Bills',date:'Dec 08, 2026',amount:620,type:'out'},
+ {merchant:'Gourmet Market',category:'Food',date:'Dec 07, 2026',amount:430,type:'out'},
+ {merchant:'Fuel Station',category:'Transport',date:'Dec 05, 2026',amount:550,type:'out'},
+ {merchant:'Online store',category:'Shopping',date:'Dec 03, 2026',amount:1120,type:'out'}
+];
+const samples = [
+ 'Your card was used for EGP 245.50 at Carrefour on 12 Dec 2026. Available balance EGP 8,450.00.',
+ 'Purchase approved: EGP 180.00 at Starbucks on 11 Dec 2026. Card ending 1234.',
+ 'A transfer of EGP 3,500.00 has been credited to your account on 10 Dec 2026.',
+ 'Your card purchase of EGP 620.00 at Electricity Bill on 08 Dec 2026 was successful.'
+];
+let sampleIndex=0;
+const money=n=>'EGP '+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function categoryFor(text){const s=text.toLowerCase();if(/salary|credited|received|transfer.*credited|income/.test(s))return 'Income';if(/carrefour|gourmet|market|restaurant|cafe|starbucks|food/.test(s))return 'Food';if(/uber|fuel|petrol|taxi|transport/.test(s))return 'Transport';if(/electric|water|internet|bill|utility/.test(s))return 'Bills';if(/amazon|store|mall|shop|purchase/.test(s))return 'Shopping';return 'Other'}
+function render(){const rows=document.getElementById('transactionRows');rows.innerHTML=transactions.slice().reverse().map(t=>`<tr><td><div class="merchant">${escapeHtml(t.merchant)}</div><div class="date">${t.type==='in'?'Money received':'Card / account activity'}</div></td><td><span class="pill ${t.category.toLowerCase()}">${t.category}</span></td><td class="subtle">${t.date}</td><td class="amount ${t.type==='in'?'positive':'negative'}">${t.type==='in'?'+':'−'}${money(t.amount)}</td></tr>`).join('');
+const income=transactions.filter(t=>t.type==='in').reduce((a,t)=>a+t.amount,0);const spending=transactions.filter(t=>t.type==='out').reduce((a,t)=>a+t.amount,0);document.getElementById('income').textContent=money(income);document.getElementById('spending').textContent=money(spending);document.getElementById('net').textContent=money(income-spending);document.getElementById('count').textContent=transactions.length;document.getElementById('txCount').textContent=transactions.length+' records';
+const groups={};transactions.filter(t=>t.type==='out').forEach(t=>groups[t.category]=(groups[t.category]||0)+t.amount);const total=Object.values(groups).reduce((a,b)=>a+b,0)||1;const styles=['','b2','b3','b4'];document.getElementById('spendingBreakdown').innerHTML=Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([name,val],i)=>`<div class="spend-row"><div class="spend-name">${name}</div><div class="spend-value">${money(val)}</div><div class="bar"><i class="${styles[i%4]}" style="width:${Math.max(3,val/total*100)}%"></i></div></div>`).join('');}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function parseMessage(raw){const amountMatch=raw.match(/(?:EGP|LE|USD|EUR|SAR)\s?([\d,]+(?:\.\d{1,2})?)/i);if(!amountMatch)throw new Error('I could not find a clear transaction amount. Try a message containing a currency and amount, such as EGP 245.50.');const amount=parseFloat(amountMatch[1].replace(/,/g,''));if(!Number.isFinite(amount)||amount<=0)throw new Error('Please check the transaction amount.');let merchant='Unknown merchant';const at=raw.match(/\bat\s+(.+?)(?:\s+on\s+|[.,]|$)/i);if(at)merchant=at[1].trim();else if(/salary/i.test(raw))merchant='Monthly salary';else if(/credited|transfer/i.test(raw))merchant='Bank transfer';const dateMatch=raw.match(/\b(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})\b/);const date=dateMatch?dateMatch[1]:'Date not detected';const type=/credited|received|salary|deposit/i.test(raw)?'in':'out';const category=type==='in'?'Income':categoryFor(merchant+' '+raw);return{merchant,amount,date,type,category};}
+document.getElementById('analyzeBtn').addEventListener('click',()=>{const raw=document.getElementById('smsInput').value.trim();const feedback=document.getElementById('feedback');try{const t=parseMessage(raw);transactions.push(t);render();feedback.textContent=`Extracted: ${t.merchant} · ${money(t.amount)} · ${t.category} · ${t.date}. Added to the dashboard.`;feedback.classList.add('show');document.getElementById('toast').classList.add('show');setTimeout(()=>document.getElementById('toast').classList.remove('show'),2800);}catch(e){feedback.textContent=e.message;feedback.classList.add('show');feedback.style.background='#fff0f0';feedback.style.color='#a33d48';}});
+document.getElementById('sampleBtn').addEventListener('click',()=>{sampleIndex=(sampleIndex+1)%samples.length;document.getElementById('smsInput').value=samples[sampleIndex];const f=document.getElementById('feedback');f.classList.remove('show');f.style='';});
+render();
+</script>
+</body>
+</html>
